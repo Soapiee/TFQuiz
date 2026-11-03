@@ -16,7 +16,7 @@ There are only two **OPTIONAL** dependencies
 ## Compatibility
 
 - Tested engines: Spigot or Paper.
-- Version: 1.16 and 1.21.11
+- Version: 1.16 and 26.3
 
 ## Support
 
@@ -26,4 +26,4 @@ There are only two **OPTIONAL** dependencies
 ## Documentation
 
 - [Wiki](https://github.com/Soapiee/TFQuiz/wiki)
-- [Spigot Page](https://www.spigotmc.org/resources/truefalsequiz-1-16-1-21-11.125077/)
+- [Spigot Page](https://www.spigotmc.org/resources/truefalsequiz-1-16-26-3.125077/)
