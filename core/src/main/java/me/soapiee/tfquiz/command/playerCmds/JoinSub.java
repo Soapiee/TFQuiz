@@ -72,12 +72,11 @@ public class JoinSub extends AbstractPlayerSub {
         }
 
         for (Game game : gameManager.getGames()) {
-            //Check state
+            //Check game is in pre-startup
             GameState state = game.getState();
-
             if (state == GameState.CLOSED || state == GameState.LIVE) continue;
 
-            //If pre-start, check player count
+            //Check game isnt full
             int maxPlayers = game.getMaxPlayers();
             int currentPlayers = gamePlayerManager.getAllPlayers(game.getIdentifier()).size();
 
