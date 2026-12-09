@@ -16,7 +16,7 @@ There are only two **OPTIONAL** dependencies
 ## Compatibility
 
 - Tested engines: Spigot or Paper.
-- Version: 1.16 and 26.3
+- Version: 1.16 and 26.4
 
 ## Support
 
