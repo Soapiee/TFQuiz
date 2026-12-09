@@ -1,8 +1,10 @@
 package me.soapiee.tfquiz.command.playerCmds;
 
+import lombok.Getter;
 import me.soapiee.tfquiz.TFQuiz;
 import me.soapiee.tfquiz.games.Game;
 import me.soapiee.tfquiz.games.enums.AddPlayerResult;
+import me.soapiee.tfquiz.games.enums.GameState;
 import me.soapiee.tfquiz.utils.Message;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -13,10 +15,10 @@ import java.util.UUID;
 
 public class JoinSub extends AbstractPlayerSub {
 
-    private final String IDENTIFIER = "join";
+    @Getter private final String IDENTIFIER = "join";
 
     public JoinSub(TFQuiz main) {
-        super(main, "tfquiz.player.join", 2, 2);
+        super(main, "tfquiz.player.join", 1, 2);
     }
 
     // /game join <gameID>
@@ -31,13 +33,13 @@ public class JoinSub extends AbstractPlayerSub {
             return;
         }
 
-        int gameID = validateGameID(player, args[1]);
-        if (gameID == -1) return;
+        Game gameToJoin = null;
+        if (args.length == 1) gameToJoin = findAnyGame(player);
+        if (args.length == 2) gameToJoin = findSpecifiedGame(player, args[1]);
 
-        Game gameToJoin = validateGame(player, gameID);
         if (gameToJoin == null) return;
-
         AddPlayerResult result = gameToJoin.getPlayerHandler().addPlayer(uuid);
+
         switch (result) {
             case NOT_SURVIVAL:
                 sendMessage(player, messageManager.get(Message.GAMEINVALIDGAMEMODE));
@@ -57,6 +59,38 @@ public class JoinSub extends AbstractPlayerSub {
     @Override
     public List<String> getTabCompletions(String[] args) {
         return new ArrayList<>();
+    }
+
+    private Game findAnyGame(Player player) {
+        if (gameManager.getGames().isEmpty()) {
+            sendMessage(player, messageManager.get(Message.GAMENOGAMES));
+            return null;
+        }
+
+        if (gameManager.getGames().size() == 1) {
+            return gameManager.getGames().get(0);
+        }
+
+        for (Game game : gameManager.getGames()) {
+            //Check game is in pre-startup
+            GameState state = game.getState();
+            if (state == GameState.CLOSED || state == GameState.LIVE) continue;
+
+            //Check game isnt full
+            int maxPlayers = game.getMaxPlayers();
+            int currentPlayers = gamePlayerManager.getAllPlayers(game.getIdentifier()).size();
+
+            if (currentPlayers < maxPlayers) return game;
+        }
+
+        return null;
+    }
+
+    private Game findSpecifiedGame(Player player, String input) {
+        int gameID = validateGameID(player, input);
+        if (gameID == -1) return null;
+
+        return validateGame(player, gameID);
     }
 
     private int validateGameID(Player player, String input) {
@@ -81,7 +115,4 @@ public class JoinSub extends AbstractPlayerSub {
         return gameToJoin;
     }
 
-    public String getIDENTIFIER() {
-        return IDENTIFIER;
-    }
 }

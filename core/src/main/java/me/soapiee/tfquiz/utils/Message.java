@@ -141,6 +141,7 @@ public enum Message {
     GAMEINVALIDGAMEID("game_invalid_gameID", "&cYou must enter a valid gameID"),
     GAMEINVALIDSTATE("game_invalid_state_error", "&cThis game is not currently accepting players"),
     GAMEINVALIDGAMEMODE("game_invalid_gamemode_error", "&cYou must be in survival mode to join this game"),
+    GAMENOGAMES("game_no_games", "&cThere are no games available for you to join at the moment"),
     FORCEDGAMELEAVE("forced_game_leave", "&cAn admin removed you from game %game_ID%"),
     GAMEFULL("game_full_error", "&cThis game is full"),
     GAMENOTNULL("already_in_game_error", "&cYou are already in a game"),
